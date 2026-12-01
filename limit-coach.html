@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="高等数学极限方法陪练。写出一个关键步骤，获得针对性的提示，并完成一道变式。">
+  <title>高数极限方法陪练</title>
+  <link rel="stylesheet" href="limit-coach-assets/style.css">
+  <script>
+    window.LIMIT_COACH_STATIC = true;
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+      svg: { fontCache: 'global' },
+      options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code','option'] }
+    };
+  </script>
+  <script defer src="limit-coach-assets/mathjax/tex-svg-full.js"></script>
+  <script defer src="limit-coach-assets/pack.js"></script>
+  <script defer src="limit-coach-assets/notation.js"></script>
+  <script defer src="limit-coach-assets/guidance.js"></script>
+  <script defer src="limit-coach-assets/coach.js"></script>
+  <script defer src="limit-coach-assets/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap bar-inner">
+      <span class="course-mark" aria-hidden="true">lim</span>
+      <span class="course-name">高等数学（I）</span>
+      <button class="text-button stats-open" id="open-stats" type="button">本机练习记录</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>极限方法陪练</h1>
+        <p>写出你的关键一步，练习选方法、查条件和改错。</p>
+      </div>
+      <p id="engine-status" class="engine-status">题库规则陪练</p>
+    </div>
+
+    <div class="workspace">
+      <aside class="panel navigation" aria-labelledby="topics-heading">
+        <h2 id="topics-heading">练习专题</h2>
+        <nav id="topics" aria-label="练习专题"></nav>
+        <div class="stage-field" id="stage-field" hidden>
+          <label for="stage">当前学到</label>
+          <div class="select-wrap">
+            <select id="stage">
+              <option value="1">等价无穷小</option>
+              <option value="2">洛必达法则</option>
+              <option value="3">泰勒公式</option>
+            </select>
+          </div>
+        </div>
+        <p id="topic-note" class="topic-note"></p>
+        <button class="text-button" id="equivalent-demo" type="button">打开等价替换示例</button>
+        <button class="text-button" id="demo" type="button">打开同题异解示例</button>
+      </aside>
+
+      <section class="panel practice" aria-labelledby="question-heading">
+        <div class="problem">
+          <label for="question-select">选择题目</label>
+          <div class="select-wrap question-picker">
+            <select id="question-select" aria-label="选择题目"></select>
+          </div>
+          <div class="section-header">
+            <h2 id="question-heading">当前题目</h2>
+            <span id="difficulty"></span>
+          </div>
+          <div id="question" class="formula"></div>
+          <p id="problem-kind" class="problem-kind"></p>
+        </div>
+
+        <div class="conversation">
+          <h2 class="sr-only">陪练对话</h2>
+          <div id="messages" class="messages" role="log" aria-live="polite" aria-label="陪练对话"></div>
+
+          <form id="work-form">
+            <label for="work">你的方法和关键一步</label>
+            <textarea id="work" rows="3" maxlength="1500" placeholder="写下你的想法、一个等式，或者想问的问题。" aria-describedby="input-tip" required></textarea>
+            <div class="compose-actions">
+              <p id="input-tip">可输入普通文字或公式，例如 x^2、sin(x)。</p>
+              <button class="primary" id="send" type="submit">提交这一步</button>
+            </div>
+          </form>
+
+          <div id="follow-up" class="follow-up">
+            <button class="text-button" id="hint" type="button">我卡住了</button>
+            <button class="secondary" id="reveal" type="button" hidden>查看解析</button>
+            <button class="primary" id="next" type="button" hidden>练一道变式</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="stats" aria-labelledby="stats-title">
+    <div class="section-header">
+      <h2 id="stats-title">本机练习记录</h2>
+      <form method="dialog"><button class="text-button" type="submit">关闭</button></form>
+    </div>
+    <p class="record-note">记录题目完成次数和提示使用情况。课堂人数由教师另外登记。</p>
+    <dl id="stats-values" class="stat-grid"></dl>
+    <button class="secondary" id="export-stats" type="button">导出次数</button>
+    <p id="storage-message" aria-live="polite"></p>
+  </dialog>
+</body>
+</html>
